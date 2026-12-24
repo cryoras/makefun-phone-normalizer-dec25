@@ -12,9 +12,10 @@ competition rules exactly.
 
 ## Layout
 
-- `main.ts` - one-line entrypoint. It imports `main.mjs` so Node's type
-  stripping only ever sees one line; the rules note this is how the
-  reference entry is kept, and it measurably cuts start-up CPU.
+- `main.ts` - tiny entrypoint: a header comment and one import of
+  `main.mjs`, so Node's type stripping only ever sees two lines; the
+  rules note this is how the reference entry is kept, and it measurably
+  cuts start-up CPU.
 - `main.mjs` - the whole program. One pass over the input bytes: digits of
   the number part are collected into a fixed array, noise is skipped, the
   first letter or `#` switches to validating an extension tail
